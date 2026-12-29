@@ -19,17 +19,30 @@
 
 ## Установка
 
-**Одна команда** — скачает статический бинарник в `~/.local/bin`:
+**Arch / CachyOS** (AUR):
+
+```sh
+paru -S bimu    # или: yay -S bimu
+```
+
+**Одной командой** — статический бинарник в `~/.local/bin`
+(любой дистрибутив x86_64):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/sqwuzze/bimu/main/install.sh | sh
 ```
 
-Требования: **Linux x86_64, любой дистрибутив**. Бинарник полностью
-статический: не нужны ни glibc, ни библиотеки, ничего не ставится.
+**Через cargo** (нужен Rust, любой Linux/macOS):
 
-<details>
-<summary>Другие способы установки</summary>
+```sh
+cargo install bimu
+```
+
+**Homebrew** (macOS и Linux):
+
+```sh
+brew install sqwuzze/tap/bimu
+```
 
 **Вручную:** скачайте `bimu-x86_64-linux` со страницы
 [релизов](https://github.com/sqwuzze/bimu/releases/latest), сделайте
@@ -40,15 +53,9 @@ chmod +x bimu-x86_64-linux
 mv bimu-x86_64-linux ~/.local/bin/bimu
 ```
 
-**Из исходников** (нужен Rust и компилятор C):
-
-```sh
-git clone https://github.com/sqwuzze/bimu
-cd bimu
-cargo install --path .
-```
-
-</details>
+Бинарник из релиза полностью статический: не нужны ни glibc, ни
+библиотеки, ничего не ставится. Пакеты AUR/cargo/homebrew собираются
+из исходников — работают на любом поддерживаемом дистрибутиве.
 
 ## Запуск
 
@@ -230,3 +237,7 @@ cargo build --release
 Написано на Rust: crossterm (терминал), mlua (встроенный Lua 5.4),
 ureq (HTTP до локального llama.cpp). Один бинарник, без зависимостей
 во время выполнения.
+
+## Лицензия
+
+[MIT](LICENSE)

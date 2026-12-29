@@ -3,6 +3,7 @@ name = "bimu"
 version = "1.0.0"
 edition = "2021"
 description = "Терминальный редактор: палитра команд, git, AI, Lua-конфиг"
+license = "MIT"
 repository = "https://github.com/sqwuzze/bimu"
 
 [dependencies]
