@@ -1,0 +1,22 @@
+[package]
+name = "bimu"
+version = "1.0.0"
+edition = "2021"
+description = "Терминальный редактор: палитра команд, git, AI, Lua-конфиг"
+repository = "https://github.com/sqwuzze/bimu"
+
+[dependencies]
+crossterm = "0.28"
+# lua54 + vendored — встроенный интерпретатор собирается из C-исходников,
+# системная lua не нужна (нужен только компилятор C)
+mlua = { version = "0.10", features = ["lua54", "vendored"] }
+# HTTP-клиент только для localhost llama.cpp (http), поэтому без tls-фич
+ureq = { version = "2", default-features = false, features = ["json"] }
+serde_json = "1"
+# mmap для больших файлов: страницы подгружаются по требованию,
+# без чтения всего файла в память одним куском
+memmap2 = "0.9"
+
+[profile.release]
+lto = true
+strip = true
